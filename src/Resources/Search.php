@@ -15,10 +15,10 @@ final class Search extends \TheMealDbSDK\Client
     /**
      * GET /search.php
      */
-    public function get(?\TheMealDbSDK\GetParams\Search $params = null): \TheMealDbSDK\DTOs\Search
+    public function get(?\TheMealDbSDK\Params\Query\Search\Get $query = null): \TheMealDbSDK\DTOs\Search
     {
         /** @var \TheMealDbSDK\DTOs\Search $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
 }

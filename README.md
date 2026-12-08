@@ -34,14 +34,13 @@ composer require sdk-generator/themealdb-sdk
 ```php
 <?php
 use TheMealDbSDK\Configuration;
-use TheMealDbSDK\GetParams\Search as SearchParams;
+use TheMealDbSDK\Params\Query\Search\Get as SearchParams;
 use TheMealDbSDK\Search;
 use TheMealDbSDK\ThemealdbComSDK;
 
 ThemealdbComSDK::configure(new Configuration());
 
-$params = new SearchParams();
-$params->s = 'Arrabiata';
+$params = new SearchParams(s: 'Arrabiata');
 $result = Search::get($params);
 foreach ($result->meals ?? [] as $meal) {
     echo $meal->strMeal, ' (', $meal->strCategory, ")\n";
@@ -85,7 +84,7 @@ try {
 
 - The address includes TheMealDB's public test key `1` (`/api/json/v1/1`), meant for development. For production, TheMealDB asks supporters for a key: set `$configuration->baseUrl` to the address with yours.
 - Generated from what the capture shows: an endpoint or field not used in it is not in the SDK, and no field is required.
-- Version `0.1.0` is a first release: the API of the SDK follows the source description, and a regenerated one can rename classes. Pin a version.
+- The public SDK follows the API contract. Pin a compatible version and review the changelog before upgrading.
 
 ## Documentation
 

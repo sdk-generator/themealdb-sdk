@@ -15,10 +15,10 @@ final class Lookup extends \TheMealDbSDK\Client
     /**
      * GET /lookup.php
      */
-    public function get(?\TheMealDbSDK\GetParams\Lookup $params = null): \TheMealDbSDK\DTOs\Search
+    public function get(?\TheMealDbSDK\Params\Query\Lookup\Get $query = null): \TheMealDbSDK\DTOs\Search
     {
         /** @var \TheMealDbSDK\DTOs\Search $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
 }
