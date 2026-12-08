@@ -18,7 +18,7 @@ final class Random extends \TheMealDbSDK\Client
     public function get(): \TheMealDbSDK\DTOs\Search
     {
         /** @var \TheMealDbSDK\DTOs\Search $result */
-        $result = $this->executeOperation(self::operation(self::GET));
+        $result = $this->executeInputs(self::operation(self::GET));
         return $result;
     }
 }

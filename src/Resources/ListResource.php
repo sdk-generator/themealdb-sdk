@@ -15,10 +15,10 @@ final class ListResource extends \TheMealDbSDK\Client
     /**
      * GET /list.php
      */
-    public function get(?\TheMealDbSDK\GetParams\ListResource $params = null): \TheMealDbSDK\DTOs\Search
+    public function get(?\TheMealDbSDK\Params\Query\ListResource\Get $query = null): \TheMealDbSDK\DTOs\Search
     {
         /** @var \TheMealDbSDK\DTOs\Search $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
 }

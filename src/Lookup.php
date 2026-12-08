@@ -10,8 +10,8 @@ final class Lookup extends \TheMealDbSDK\ThemealdbComSDK
     /**
      * GET /lookup.php
      */
-    public static function get(?\TheMealDbSDK\GetParams\Lookup $params = null): \TheMealDbSDK\DTOs\Search
+    public static function get(?\TheMealDbSDK\Params\Query\Lookup\Get $query = null): \TheMealDbSDK\DTOs\Search
     {
-        return self::client()->resource(\TheMealDbSDK\Resources\Lookup::class)->get($params);
+        return self::client()->resource(\TheMealDbSDK\Resources\Lookup::class)->get($query);
     }
 }

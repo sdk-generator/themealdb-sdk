@@ -48,20 +48,18 @@ final class RecordedAnswersTest extends TestCase
 
     public function testSearchLookupAndCategories(): void
     {
-        $params = new \TheMealDbSDK\GetParams\Search();
-        $params->s = 'Arrabiata';
+        $params = new \TheMealDbSDK\Params\Query\Search\Get(s: 'Arrabiata');
         $meals = \TheMealDbSDK\Search::get($params)->meals;
         self::assertNotNull($meals);
         self::assertSame('Spicy Arrabiata Penne', $meals[0]->strMeal);
 
-        $lookup = new \TheMealDbSDK\GetParams\Lookup();
-        $lookup->i = 52772;
+        $lookup = new \TheMealDbSDK\Params\Query\Lookup\Get(i: 52772);
         $meal = \TheMealDbSDK\Lookup::get($lookup)->meals[0] ?? null;
         self::assertNotNull($meal);
         self::assertSame('52772', $meal->idMeal);
 
         self::assertGreaterThan(0, count(\TheMealDbSDK\Categories::get()->categories));
-        self::assertNull(\TheMealDbSDK\Search::get((static function () { $p = new \TheMealDbSDK\GetParams\Search(); $p->s = 'zzzznotfound'; return $p; })())->meals, 'no meal is null, as the API answers');
+        self::assertNull(\TheMealDbSDK\Search::get(new \TheMealDbSDK\Params\Query\Search\Get(s: 'zzzznotfound'))->meals, 'no meal is null, as the API answers');
         self::assertSame('GET https://www.themealdb.com/api/json/v1/1/search.php?s=Arrabiata', self::$sent[0]);
     }
 }
