@@ -11,7 +11,7 @@
 
 ## Requirements
 
-- Generate `src/` from the API contract with `sdk-generator 3.0.0`. The SDK requires `sdk-generator/sdk-runtime ^2.1.0` (namespace `SDKGenerator\Runtime`).
+- Generate `src/` from the API contract with `sdk-generator 4.0.0`. The SDK requires `sdk-generator/sdk-runtime ^3.0.0` (namespace `SDKGenerator\Runtime`).
 
 ## Regenerating
 
