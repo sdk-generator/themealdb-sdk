@@ -6,5 +6,5 @@ namespace TheMealDbSDK\Responses\Categories;
 
 final class Get extends \SDKGenerator\Runtime\DTO
 {
-    public \TheMealDbSDK\Collections\Categories\Get\CategoriesCategoriesCollection $categories;
+    public \TheMealDbSDK\Collections\Responses\Categories\Get\CategoriesCategoriesResponseArray $categories;
 }

@@ -6,5 +6,5 @@ namespace TheMealDbSDK\DTOs;
 
 final class Search extends \SDKGenerator\Runtime\DTO
 {
-    public ?\TheMealDbSDK\Collections\Search\MealsCollection $meals;
+    public ?\TheMealDbSDK\Collections\Search\MealsArray $meals;
 }

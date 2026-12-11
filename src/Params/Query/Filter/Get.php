@@ -6,13 +6,7 @@ namespace TheMealDbSDK\Params\Query\Filter;
 
 final class Get extends \SDKGenerator\Runtime\QueryParams
 {
-    public const array OPERATION_FIELDS = [
-        'query' => [
-            'a' => 'a',
-            'c' => 'c',
-            'i' => 'i',
-        ],
-    ];
+    protected const bool USES_WIRE_ATTRIBUTES = false;
 
     public ?string $a;
     public ?string $c;

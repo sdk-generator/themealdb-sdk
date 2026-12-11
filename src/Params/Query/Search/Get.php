@@ -6,12 +6,7 @@ namespace TheMealDbSDK\Params\Query\Search;
 
 final class Get extends \SDKGenerator\Runtime\QueryParams
 {
-    public const array OPERATION_FIELDS = [
-        'query' => [
-            'f' => 'f',
-            's' => 's',
-        ],
-    ];
+    protected const bool USES_WIRE_ATTRIBUTES = false;
 
     public ?string $f;
     public ?string $s;
