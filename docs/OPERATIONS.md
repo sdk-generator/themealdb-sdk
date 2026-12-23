@@ -1,5 +1,27 @@
 # TheMealDB SDK for PHP: operations
 
+## Runtime 4 preview
+
+The recorded search endpoint returns `null` for `meals` when there are no matches. Use an empty iterable as a fallback if you only need to display the results.
+
+```php
+use \SDKRuntime\Connector;
+use \TheMealDbSDK\Api\SearchApi;
+use \TheMealDbSDK\Query\GetSearchPhpQuery;
+
+$connector = new Connector(SearchApi::SERVERS[0]['url'], http_errors: true);
+$query = new GetSearchPhpQuery(['s' => 'Arrabiata']);
+$meals = SearchApi::get($query, $connector)->meals;
+
+foreach ($meals ?? [] as $meal) {
+    echo $meal->strMeal, PHP_EOL;
+}
+```
+
+See the [generated API classes](../src/Api) and [offline tests](../Tests/RecordedAnswersTest.php).
+
+## Runtime 3 operations for 0.4.0
+
 6 operations. Each is a static method of a facade class (`TheMealDbSDK\...`); configure the SDK once with `ThemealdbComSDK::configure()`, then call them. The same operations are available on a connection object: `Client::connect($configuration)->resource(Resources\...::class)`.
 
 | Operation | HTTP | Path | Call |

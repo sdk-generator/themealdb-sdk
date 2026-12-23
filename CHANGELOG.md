@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Use `SearchApi::get()` and `LookupApi::get()` with typed query objects and a `Connector`. A search with no matches preserves the recorded `null` value. See the [Runtime 4 recipe search](docs/OPERATIONS.md#runtime-4-preview).
+
 ## [0.4.0] — 2026-12-11
 
 Regenerated with `sdk-generator` 4.0.0. The package requires `sdk-runtime` 3.x and `typed-array` 1.5 or later. Review the generated enum and collection names, and use named arguments for grouped path parameters. [Runtime migration](https://github.com/sdk-generator/sdk-runtime/blob/v3.0.0/docs/MIGRATING.md) · [Generated collections](https://github.com/sdk-generator/sdk-generator/blob/v4.0.0/docs/COLLECTIONS.md)

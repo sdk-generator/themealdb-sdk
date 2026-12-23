@@ -3,63 +3,61 @@ declare(strict_types=1);
 
 namespace SdkTests;
 
-use GuzzleHttp\Psr7\Response;
-use PHPUnit\Framework\TestCase;
-use Psr\Http\Client\ClientInterface;
-use Psr\Http\Message\RequestInterface;
-use Psr\Http\Message\ResponseInterface;
-use TheMealDbSDK\Configuration;
-use TheMealDbSDK\ThemealdbComSDK;
+use \GuzzleHttp\Psr7\Response;
+use \PHPUnit\Framework\TestCase;
+use \Psr\Http\Message\RequestInterface;
+use \SDKClient\Transport\Transport;
+use \SDKRuntime\Connector;
+use \TheMealDbSDK\Api\{CategoriesApi, LookupApi, SearchApi};
+use \TheMealDbSDK\Query\{GetLookupPhpQuery, GetSearchPhpQuery};
+use \TheMealDbSDK\TheMealDbSDK;
 
-/** The SDK sends what the recorded session sent and reads what the API answered (`contract/themealdb.har`), with no network. */
+/** Replay the recorded HTTP exchanges from contract/themealdb.har. */
 final class RecordedAnswersTest extends TestCase
 {
     /** @var list<string> */
-    private static array $sent = [];
+    private array $sent = [];
+    private Connector $connector;
 
-    public static function setUpBeforeClass(): void
+    protected function setUp(): void
     {
         $archive = json_decode((string) file_get_contents(__DIR__ . '/../contract/themealdb.har'), true, 512, JSON_THROW_ON_ERROR);
         $answers = [];
         foreach ($archive['log']['entries'] as $entry) {
             $answers[$entry['request']['method'] . ' ' . $entry['request']['url']] = $entry['response'];
         }
-        $configuration = new Configuration();
-        $configuration->httpClient = new class ($answers) implements ClientInterface {
-            /** @param array<string, array<string, mixed>> $answers */
-            public function __construct(private array $answers) {}
 
-            public function sendRequest(RequestInterface $request): ResponseInterface
-            {
-                RecordedAnswersTest::record($request->getMethod() . ' ' . $request->getUri());
-                $answer = $this->answers[$request->getMethod() . ' ' . $request->getUri()] ?? null;
-                return $answer === null
-                    ? new Response(599, [], 'not recorded')
-                    : new Response($answer['status'], ['Content-Type' => $answer['content']['mimeType']], $answer['content']['text']);
-            }
-        };
-        ThemealdbComSDK::configure($configuration);
-    }
-
-    public static function record(string $call): void
-    {
-        self::$sent[] = $call;
+        $transport = $this->createStub(Transport::class);
+        $transport->method('send')->willReturnCallback(function (RequestInterface $request) use ($answers): Response {
+            $call = $request->getMethod() . ' ' . $request->getUri();
+            $this->sent[] = $call;
+            self::assertArrayHasKey($call, $answers);
+            $answer = $answers[$call];
+            return new Response($answer['status'], ['Content-Type' => $answer['content']['mimeType']], $answer['content']['text']);
+        });
+        $this->connector = new Connector(TheMealDbSDK::SERVERS[0]['url'], http_errors: true, transport: $transport);
     }
 
     public function testSearchLookupAndCategories(): void
     {
-        $params = new \TheMealDbSDK\Params\Query\Search\Get(s: 'Arrabiata');
-        $meals = \TheMealDbSDK\Search::get($params)->meals;
+        $params = new GetSearchPhpQuery(['s' => 'Arrabiata']);
+        $meals = SearchApi::get($params, $this->connector)->meals;
         self::assertNotNull($meals);
         self::assertSame('Spicy Arrabiata Penne', $meals[0]->strMeal);
 
-        $lookup = new \TheMealDbSDK\Params\Query\Lookup\Get(i: 52772);
-        $meal = \TheMealDbSDK\Lookup::get($lookup)->meals[0] ?? null;
+        $lookup = new GetLookupPhpQuery(['i' => 52772]);
+        $meal = LookupApi::get($lookup, $this->connector)->meals[0] ?? null;
         self::assertNotNull($meal);
         self::assertSame('52772', $meal->idMeal);
 
-        self::assertGreaterThan(0, count(\TheMealDbSDK\Categories::get()->categories));
-        self::assertNull(\TheMealDbSDK\Search::get(new \TheMealDbSDK\Params\Query\Search\Get(s: 'zzzznotfound'))->meals, 'no meal is null, as the API answers');
-        self::assertSame('GET https://www.themealdb.com/api/json/v1/1/search.php?s=Arrabiata', self::$sent[0]);
+        self::assertGreaterThan(0, count(CategoriesApi::get($this->connector)->categories));
+        $missing = new GetSearchPhpQuery(['s' => 'zzzznotfound']);
+        self::assertNull(SearchApi::get($missing, $this->connector)->meals);
+        self::assertSame([
+            'GET https://www.themealdb.com/api/json/v1/1/search.php?s=Arrabiata',
+            'GET https://www.themealdb.com/api/json/v1/1/lookup.php?i=52772',
+            'GET https://www.themealdb.com/api/json/v1/1/categories.php',
+            'GET https://www.themealdb.com/api/json/v1/1/search.php?s=zzzznotfound',
+        ], $this->sent);
     }
 }

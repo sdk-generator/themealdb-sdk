@@ -11,6 +11,10 @@ Search meals by name or first letter, look one up, get a random one, list catego
 
 > Unofficial. Not affiliated with, endorsed by or supported by TheMealDB. See [NOTICE.md](NOTICE.md).
 
+## Runtime 4 preview
+
+See the [Runtime 4 recipe search](docs/OPERATIONS.md#runtime-4-preview) for this branch. The rest of this guide describes version 0.4.0 on Runtime 3.
+
 ## Why this SDK
 
 - **Generated from real traffic.** TheMealDB publishes no machine-readable description; the generator read an HTTP Archive of real calls and inferred the operations, parameters and models from it.
