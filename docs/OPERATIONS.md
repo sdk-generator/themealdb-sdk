@@ -1,5 +1,13 @@
 # TheMealDB SDK for PHP: operations
 
+## DTO imports
+
+In the Runtime 4 preview, named DTOs follow the schema hierarchy. Inline DTOs follow the route and HTTP verb. See [`Item`](../src/DTOs/Search/Meals/Item.php) in this SDK.
+
+```php
+use \TheMealDbSDK\DTOs\Search\Meals\Item;
+```
+
 ## Runtime 4 preview
 
 The recorded search endpoint returns `null` for `meals` when there are no matches. Use an empty iterable as a fallback if you only need to display the results.

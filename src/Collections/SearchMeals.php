@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace TheMealDbSDK\Collections;
 
-use \TheMealDbSDK\DTO\SearchMealsItem;
+use \TheMealDbSDK\DTOs\Search\Meals\Item;
 use \TypedArray\TypedCollection;
 
 final class SearchMeals extends TypedCollection
 {
-    protected SearchMealsItem $type;
+    protected Item $type;
 }

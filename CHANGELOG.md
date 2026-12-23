@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Update [DTO imports](docs/OPERATIONS.md#dto-imports) for the Runtime 4 preview. Named types follow the schema and inline types follow the route.
 - Use `SearchApi::get()` and `LookupApi::get()` with typed query objects and a `Connector`. A search with no matches preserves the recorded `null` value. See the [Runtime 4 recipe search](docs/OPERATIONS.md#runtime-4-preview).
 
 ## [0.4.0] — 2026-12-11

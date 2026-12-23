@@ -1,11 +1,11 @@
 <?php
 declare(strict_types=1);
 
-namespace TheMealDbSDK\DTO;
+namespace TheMealDbSDK\DTOs\Categories\Get\Response200\Categories;
 
 use \SDKRuntime\Models\DTO;
 
-final class GetCategoriesPhpResponse200CategoriesItem extends DTO
+final class Item extends DTO
 {
     public string $idCategory;
 

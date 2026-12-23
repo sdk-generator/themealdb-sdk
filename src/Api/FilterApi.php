@@ -7,7 +7,7 @@ use \UnexpectedValueException;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \TheMealDbSDK\TheMealDbSDK;
-use \TheMealDbSDK\DTO\Search;
+use \TheMealDbSDK\DTOs\Search;
 use \TheMealDbSDK\Query\ACIQuery;
 
 final class FilterApi extends TheMealDbSDK

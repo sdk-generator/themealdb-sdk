@@ -1,11 +1,11 @@
 <?php
 declare(strict_types=1);
 
-namespace TheMealDbSDK\DTO;
+namespace TheMealDbSDK\DTOs\Search\Meals;
 
 use \SDKRuntime\Models\DTO;
 
-final class SearchMealsItem extends DTO
+final class Item extends DTO
 {
     public ?string $dateModified;
 

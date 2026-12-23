@@ -7,18 +7,18 @@ use \UnexpectedValueException;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \TheMealDbSDK\TheMealDbSDK;
-use \TheMealDbSDK\DTO\GetCategoriesPhpResponse200;
+use \TheMealDbSDK\DTOs\Categories\Get\Response200;
 
 final class CategoriesApi extends TheMealDbSDK
 {
     public static function get(
         ?Connector $connector = null,
-    ): GetCategoriesPhpResponse200 {
+    ): Response200 {
         return self::call(
             method: Methods::GET,
             uri: '/categories.php',
             auth: [],
-            responses: [200 => GetCategoriesPhpResponse200::class],
+            responses: [200 => Response200::class],
             connector: self::connection($connector),
         ) ?? throw new UnexpectedValueException('Missing response body.');
     }

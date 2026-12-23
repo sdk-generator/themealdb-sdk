@@ -13,6 +13,8 @@ Search meals by name or first letter, look one up, get a random one, list catego
 
 ## Runtime 4 preview
 
+Import [`Item`](docs/OPERATIONS.md#dto-imports) from `TheMealDbSDK\DTOs\Search\Meals`.
+
 See the [Runtime 4 recipe search](docs/OPERATIONS.md#runtime-4-preview) for this branch. The rest of this guide describes version 0.4.0 on Runtime 3.
 
 ## Why this SDK

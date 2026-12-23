@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace TheMealDbSDK\DTO;
+namespace TheMealDbSDK\DTOs;
 
 use \SDKRuntime\Models\DTO;
 
