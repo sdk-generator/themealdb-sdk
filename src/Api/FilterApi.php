@@ -8,12 +8,12 @@ use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \TheMealDbSDK\TheMealDbSDK;
 use \TheMealDbSDK\DTOs\Search;
-use \TheMealDbSDK\Query\ACIQuery;
+use \TheMealDbSDK\Query\Filter\Get;
 
 final class FilterApi extends TheMealDbSDK
 {
     public static function get(
-        ?ACIQuery $query = null,
+        ?Get $query = null,
         ?Connector $connector = null,
     ): Search {
         return self::call(

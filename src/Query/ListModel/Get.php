@@ -1,11 +1,11 @@
 <?php
 declare(strict_types=1);
 
-namespace TheMealDbSDK\Query;
+namespace TheMealDbSDK\Query\ListModel;
 
 use \SDKRuntime\Request\QueryParams;
 
-final class ACIQuery extends QueryParams
+final class Get extends QueryParams
 {
     public string $a;
 

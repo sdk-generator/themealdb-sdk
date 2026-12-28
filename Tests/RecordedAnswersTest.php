@@ -9,7 +9,8 @@ use \Psr\Http\Message\RequestInterface;
 use \SDKClient\Transport\Transport;
 use \SDKRuntime\Connector;
 use \TheMealDbSDK\Api\{CategoriesApi, LookupApi, SearchApi};
-use \TheMealDbSDK\Query\{GetLookupPhpQuery, GetSearchPhpQuery};
+use \TheMealDbSDK\Query\Lookup\Get as LookupQuery;
+use \TheMealDbSDK\Query\Search\Get as SearchQuery;
 use \TheMealDbSDK\TheMealDbSDK;
 
 /** Replay the recorded HTTP exchanges from contract/themealdb.har. */
@@ -40,18 +41,18 @@ final class RecordedAnswersTest extends TestCase
 
     public function testSearchLookupAndCategories(): void
     {
-        $params = new GetSearchPhpQuery(['s' => 'Arrabiata']);
+        $params = new SearchQuery(['s' => 'Arrabiata']);
         $meals = SearchApi::get($params, $this->connector)->meals;
         self::assertNotNull($meals);
         self::assertSame('Spicy Arrabiata Penne', $meals[0]->strMeal);
 
-        $lookup = new GetLookupPhpQuery(['i' => 52772]);
+        $lookup = new LookupQuery(['i' => 52772]);
         $meal = LookupApi::get($lookup, $this->connector)->meals[0] ?? null;
         self::assertNotNull($meal);
         self::assertSame('52772', $meal->idMeal);
 
         self::assertGreaterThan(0, count(CategoriesApi::get($this->connector)->categories));
-        $missing = new GetSearchPhpQuery(['s' => 'zzzznotfound']);
+        $missing = new SearchQuery(['s' => 'zzzznotfound']);
         self::assertNull(SearchApi::get($missing, $this->connector)->meals);
         self::assertSame([
             'GET https://www.themealdb.com/api/json/v1/1/search.php?s=Arrabiata',

@@ -8,12 +8,12 @@ use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \TheMealDbSDK\TheMealDbSDK;
 use \TheMealDbSDK\DTOs\Search;
-use \TheMealDbSDK\Query\GetSearchPhpQuery;
+use \TheMealDbSDK\Query\Search\Get;
 
 final class SearchApi extends TheMealDbSDK
 {
     public static function get(
-        ?GetSearchPhpQuery $query = null,
+        ?Get $query = null,
         ?Connector $connector = null,
     ): Search {
         return self::call(

@@ -1,11 +1,11 @@
 <?php
 declare(strict_types=1);
 
-namespace TheMealDbSDK\Query;
+namespace TheMealDbSDK\Query\Search;
 
 use \SDKRuntime\Request\QueryParams;
 
-final class GetSearchPhpQuery extends QueryParams
+final class Get extends QueryParams
 {
     public string $f;
 

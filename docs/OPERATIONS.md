@@ -15,10 +15,10 @@ The recorded search endpoint returns `null` for `meals` when there are no matche
 ```php
 use \SDKRuntime\Connector;
 use \TheMealDbSDK\Api\SearchApi;
-use \TheMealDbSDK\Query\GetSearchPhpQuery;
+use \TheMealDbSDK\Query\Search\Get as SearchQuery;
 
 $connector = new Connector(SearchApi::SERVERS[0]['url'], http_errors: true);
-$query = new GetSearchPhpQuery(['s' => 'Arrabiata']);
+$query = new SearchQuery(['s' => 'Arrabiata']);
 $meals = SearchApi::get($query, $connector)->meals;
 
 foreach ($meals ?? [] as $meal) {
