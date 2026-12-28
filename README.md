@@ -11,53 +11,54 @@ Search meals by name or first letter, look one up, get a random one, list catego
 
 > Unofficial. Not affiliated with, endorsed by or supported by TheMealDB. See [NOTICE.md](NOTICE.md).
 
-## Runtime 4 preview
-
-Import [`Item`](docs/OPERATIONS.md#dto-imports) from `TheMealDbSDK\DTOs\Search\Meals`.
-
-See the [Runtime 4 recipe search](docs/OPERATIONS.md#runtime-4-preview) for this branch. The rest of this guide describes version 0.4.0 on Runtime 3.
-
-## Why this SDK
-
-- **Generated from real traffic.** TheMealDB publishes no machine-readable description; the generator read an HTTP Archive of real calls and inferred the operations, parameters and models from it.
-- Free test key built into the address: install and call.
-- **Typed answers.** A meal is a `Meal` model, a search a list of them.
-- **Generated from a recorded browser session (HAR), never edited by hand.** `src/` is produced by [sdk-generator](https://github.com/sdk-generator/sdk-generator) from the HTTP Archive (HAR) of real calls described in [contract/SOURCE.md](contract/SOURCE.md), on top of the shared [sdk-runtime](https://github.com/sdk-generator/sdk-runtime): when the source changes you regenerate, you do not patch.
-- **Typed end to end.** 6 operations with typed inputs and responses. A request is a model whose fields are checked where you assign them (PHP 8.4 property hooks); an answer is a model; a list is a typed collection. PHPStan at the maximum level reports no error on the whole SDK.
-- **One way to fail.** An HTTP answer the contract does not declare as success is an `ApiException` that keeps the raw response and, when the API documents it, the decoded error as a model. Network failures keep their own type.
-- **Production controls included.** PSR-18 HTTP client (Guzzle by default), timeouts (30 s / 10 s by default), retries with `Retry-After`, redirect policy, middleware and per-environment servers, all in one `Configuration` object.
-
 ## Install
 
-PHP 8.4 or later. The package uses sdk-runtime 3.x.
+Version `0.5.0` requires PHP 8.4 or later. Composer installs [SDK Runtime 5](https://github.com/sdk-generator/sdk-runtime/tree/v5.0.0), [SDK Client](https://github.com/sdk-generator/sdk-client) and [Typed Array 2](https://github.com/sdk-generator/typed-array) with the SDK.
 
 ```bash
-composer require sdk-generator/themealdb-sdk
+composer require "sdk-generator/themealdb-sdk:^0.5.0"
 ```
 
 ## Quick start
 
+Find recipes by name using the public development key included in the server URL.
+
 ```php
 <?php
-use TheMealDbSDK\Configuration;
-use TheMealDbSDK\Params\Query\Search\Get as SearchParams;
-use TheMealDbSDK\Search;
-use TheMealDbSDK\ThemealdbComSDK;
+require __DIR__ . '/vendor/autoload.php';
 
-ThemealdbComSDK::configure(new Configuration());
+use \SDKRuntime\Connector;
+use \TheMealDbSDK\Api\SearchApi;
+use \TheMealDbSDK\Query\Search\Get as MealQuery;
 
-$params = new SearchParams(s: 'Arrabiata');
-$result = Search::get($params);
+$connector = new Connector(SearchApi::SERVERS[0]['url'], http_errors: true);
+
+$query = new MealQuery(['s' => 'Arrabiata']);
+$result = SearchApi::get($query, connector: $connector);
 foreach ($result->meals ?? [] as $meal) {
-    echo $meal->strMeal, ' (', $meal->strCategory, ")\n";
+    echo $meal->strMeal, "\n";
 }
 ```
 
-The same example is in [examples/quickstart.php](examples/quickstart.php). Every operation is listed in [docs/OPERATIONS.md](docs/OPERATIONS.md).
+Run [examples/quickstart.php](examples/quickstart.php) from a checkout after `composer install`. Browse the [operation index](docs/OPERATIONS.md#operation-index) for all 6 calls and their signatures.
+
+## Upgrading from 0.4.0
+
+The generated classes and method signatures have changed. The [previous guide](https://github.com/sdk-generator/themealdb-sdk/blob/v0.4.0/README.md) covers the earlier release.
+
+- Import resources from `TheMealDbSDK\Api` and check the [DTO imports](docs/OPERATIONS.md#dto-imports). Named DTOs follow the schema hierarchy. Inline DTOs follow their route.
+- Replace `Configuration` with `SDKRuntime\Connector`. Pass `connector:` to keep accounts separate, or call `\TheMealDbSDK\TheMealDbSDK::connect($connector)` once to set a default for this SDK.
+- PHP checks native types on assignment. The runtime checks request constraints before sending. Extra JSON fields on a response DTO can appear in its next payload. Review them before reusing a response as input.
+
+See the [recipe example](docs/OPERATIONS.md#operation-example) for lookup and empty results.
+
+## Handling errors
+
+Keep `http_errors: true` on the connector. Catch `SDKRuntime\ApiException` for HTTP errors and failed response decoding. Read the status with `$error->response->getStatusCode()`. When available, `$error->error` contains the decoded error. A request that fails model validation raises `SDKRuntime\Models\ValidationException` before any HTTP call.
 
 ## What it covers
 
-6 operations. The biggest areas:
+6 operations. The table lists the largest areas.
 
 | Area | Operations |
 | --- | --- |
@@ -68,29 +69,11 @@ The same example is in [examples/quickstart.php](examples/quickstart.php). Every
 | `random.php` | 1 |
 | `search.php` | 1 |
 
-## Handling errors
-
-```php
-use SDKGenerator\Runtime\ApiException;
-
-try {
-    // ... any call from the quick start
-} catch (ApiException $e) {
-    echo $e->response->status, "\n";   // the HTTP status
-    echo $e->response->body, "\n";     // the raw body, always kept
-    var_dump($e->error);                // the decoded error model, when the API documents one
-}
-```
-
-## Configuration
-
-`Configuration` is the only place to set anything: `baseUrl`, `securityCredentials`, `headers`, `timeout`, `connectTimeout`, `retryPolicy`, `redirectPolicy`, `middleware`, `httpClient` (any PSR-18 client), `serverVariables`. Use `Client::connect($configuration)` instead of the static facades when you need several independent connections.
-
 ## Good to know
 
-- The address includes TheMealDB's public test key `1` (`/api/json/v1/1`), meant for development. For production, TheMealDB asks supporters for a key: set `$configuration->baseUrl` to the address with yours.
+- The address includes TheMealDB's public test key `1` (`/api/json/v1/1`), meant for development. For production, TheMealDB asks supporters for a key: pass the URL with your own key to the connector.
 - Generated from what the capture shows: an endpoint or field not used in it is not in the SDK, and no field is required.
-- The public SDK follows the API contract. Pin a compatible version and review the changelog before upgrading.
+- The quick start was checked with a simulated HTTP response. Run it against a test account or development endpoint before using real data.
 
 ## Documentation
 
