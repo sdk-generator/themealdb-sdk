@@ -4,15 +4,14 @@ declare(strict_types=1);
 
 require __DIR__ . '/../vendor/autoload.php';
 
-use TheMealDbSDK\Configuration;
-use TheMealDbSDK\Params\Query\Search\Get as SearchParams;
-use TheMealDbSDK\Search;
-use TheMealDbSDK\ThemealdbComSDK;
+use \SDKRuntime\Connector;
+use \TheMealDbSDK\Api\SearchApi;
+use \TheMealDbSDK\Query\Search\Get as MealQuery;
 
-ThemealdbComSDK::configure(new Configuration());
+$connector = new Connector(SearchApi::SERVERS[0]['url'], http_errors: true);
 
-$params = new SearchParams(s: 'Arrabiata');
-$result = Search::get($params);
+$query = new MealQuery(['s' => 'Arrabiata']);
+$result = SearchApi::get($query, connector: $connector);
 foreach ($result->meals ?? [] as $meal) {
-    echo $meal->strMeal, ' (', $meal->strCategory, ")\n";
+    echo $meal->strMeal, "\n";
 }

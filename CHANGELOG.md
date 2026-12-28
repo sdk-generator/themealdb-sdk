@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.5.0] — 2026-12-28
+
+- **Breaking change.** Regenerate [all 6 operations](docs/OPERATIONS.md#operation-index) with SDK Generator 6.0.0. This release requires SDK Runtime 5, SDK Client 0.2 and Typed Array 2.
+- Replace the previous configuration with `SDKRuntime\Connector` and import resources from `TheMealDbSDK\Api`. See the [quick start](README.md#quick-start) and [upgrade notes](README.md#upgrading-from-040).
+- Update [DTO imports](docs/OPERATIONS.md#dto-imports). Named types follow the schema and inline types follow the route.
+- Use `SearchApi::get()` and `LookupApi::get()` with typed query objects and a `Connector`. A search with no matches preserves the recorded `null` value. See the [Runtime 5 recipe search](docs/OPERATIONS.md#operation-example).
+
 ## [0.4.0] — 2026-12-11
 
 Regenerated with `sdk-generator` 4.0.0. The package requires `sdk-runtime` 3.x and `typed-array` 1.5 or later. Review the generated enum and collection names, and use named arguments for grouped path parameters. [Runtime migration](https://github.com/sdk-generator/sdk-runtime/blob/v3.0.0/docs/MIGRATING.md) · [Generated collections](https://github.com/sdk-generator/sdk-generator/blob/v4.0.0/docs/COLLECTIONS.md)

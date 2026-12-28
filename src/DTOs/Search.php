@@ -1,10 +1,12 @@
 <?php
-
 declare(strict_types=1);
 
 namespace TheMealDbSDK\DTOs;
 
-final class Search extends \SDKGenerator\Runtime\DTO
+use \SDKRuntime\Models\DTO;
+use \TheMealDbSDK\Collections\Search\Meals;
+
+final class Search extends DTO
 {
-    public ?\TheMealDbSDK\Collections\Search\MealsArray $meals;
+    public ?Meals $meals;
 }
